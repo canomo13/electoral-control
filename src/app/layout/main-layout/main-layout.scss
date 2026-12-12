@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  height: 100dvh;
+  min-height: 1024px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ec-main-shell {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  background: #F4F7FB;
+}
+
+.ec-content-shell {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+@media (max-width: 1023px) {
+  :host {
+    min-height: 100dvh;
+  }
+
+  .ec-main-shell {
+    width: 100%;
+  }
+}

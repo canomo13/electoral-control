@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.ec-section-header {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  margin-bottom: 24px;
+}
+
+.ec-section-actions {
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.ec-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 767px) {
+  .ec-section-header {
+    flex-direction: column;
+  }
+
+  .ec-section-actions {
+    width: 100%;
+  }
+}

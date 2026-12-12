@@ -1,0 +1,56 @@
+:host {
+  display: block;
+  padding: 24px;
+}
+
+.ec-placeholder-page {
+  min-height: 280px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.ec-placeholder-page h1 {
+  margin: 4px 0 8px;
+  font-size: 28px;
+  line-height: 34px;
+  color: #172033;
+}
+
+.ec-placeholder-page p {
+  margin: 0;
+  color: #64748B;
+}
+
+.ec-placeholder-page__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #2563EB;
+}
+
+.ec-placeholder-page__status {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: #E0F2FE;
+  color: #075985;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  :host {
+    padding: 16px;
+  }
+
+  .ec-placeholder-page {
+    flex-direction: column;
+  }
+}

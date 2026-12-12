@@ -1,0 +1,45 @@
+<article class="ec-card p-3 h-100 d-flex flex-column">
+  <header class="ec-section-header">
+    <div>
+      <h2 class="ec-font-headline-sm mb-1">Mapa operativo de colegios</h2>
+      <p class="ec-font-body-sm text-text-secondary mb-0">
+11 locales electorales reales publicados para Puerto Real
+      </p>
+    </div>
+    <div class="d-flex gap-3">
+      <span class="ec-font-label-md text-text-secondary d-inline-flex align-items-center gap-2">
+        <span class="rounded-circle" style="width: 10px; height: 10px; background: #12883E;"></span>
+        Normal
+      </span>
+      <span class="ec-font-label-md text-text-secondary d-inline-flex align-items-center gap-2">
+        <span class="rounded-circle" style="width: 10px; height: 10px; background: #D97706;"></span>
+        En curso
+      </span>
+      <span class="ec-font-label-md text-text-secondary d-inline-flex align-items-center gap-2">
+        <span class="rounded-circle" style="width: 10px; height: 10px; background: #DC2626;"></span>
+        Incidencia
+      </span>
+    </div>
+  </header>
+  <div class="flex-grow-1 position-relative">
+    <div
+      *ngIf="markers.length > 0; else emptyTpl"
+      id="ec-map"
+      class="ec-map w-100"
+      style="height: 260px;"
+    ></div>
+    <ng-template #emptyTpl>
+      <div class="ec-map-placeholder w-100">
+        <p class="ec-font-body-sm text-text-secondary mb-0">
+          Sin coordenadas de colegios disponibles.<br />
+          {{ dashboardData.getDemoLabel() }}.
+        </p>
+      </div>
+    </ng-template>
+    @if (markers.length === 0) {
+      <p class="ec-font-body-sm text-text-secondary mt-2">
+        {{ dashboardData.getDemoLabel() }} — no hay datos de ubicación reales.
+      </p>
+    }
+  </div>
+</article>

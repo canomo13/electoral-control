@@ -1,0 +1,48 @@
+:host {
+  display: none;
+}
+
+.ec-mobile-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  height: 64px;
+  display: flex;
+  align-items: stretch;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+}
+
+.ec-mobile-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  color: #64748B;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.ec-mobile-item.active {
+  color: #2563EB;
+}
+
+.ec-mobile-item--disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 1023px) {
+  :host {
+    display: block;
+  }
+
+  .ec-content-shell {
+    padding-bottom: 64px;
+  }
+}

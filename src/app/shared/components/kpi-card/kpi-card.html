@@ -1,0 +1,12 @@
+<article class="ec-card p-3 h-100 d-flex flex-column">
+  <div class="d-flex justify-content-between align-items-start mb-2">
+    <span class="ec-font-label-md text-text-secondary">{{ card.label }}</span>
+    <span class="ec-kpi-icon rounded-2" [class]="getIconWrap()">
+      <ec-icon [name]="card.iconName" [size]="iconSize" color="#FFFFFF"></ec-icon>
+    </span>
+  </div>
+  <div class="ec-font-kpi tabular-nums">{{ card.value }}</div>
+  @if (card.secondary) {
+    <span class="ec-font-body-sm text-text-secondary mt-1">{{ card.secondary }}</span>
+  }
+</article>

@@ -1,0 +1,61 @@
+<header class="ec-header">
+  <button
+    type="button"
+    class="ec-menu-button d-lg-none"
+    (click)="onMenuToggle()"
+    aria-label="Abrir menú de navegación"
+  >
+    <ec-icon name="menu" size="18" color="currentColor"></ec-icon>
+  </button>
+
+  <div class="d-flex align-items-center gap-3">
+    <select
+      class="ec-header-select d-none d-sm-block"
+      aria-label="Proceso electoral"
+    >
+      <option>{{ election }}</option>
+      <option>Simulacro General · Mayo 2026</option>
+    </select>
+
+    <select
+      class="ec-header-select d-none d-sm-block"
+      aria-label="Municipio"
+    >
+      <option>{{ municipality }}</option>
+      <option>Todos los distritos (5)</option>
+    </select>
+  </div>
+
+  <div class="ec-header-search d-none d-md-block">
+    <ec-icon name="search" size="16" class="ec-header-search-icon" color="currentColor"></ec-icon>
+    <input
+      type="search"
+      placeholder="Buscar colegio, mesa o acta…"
+      aria-label="Buscador global"
+    />
+  </div>
+
+  <div class="d-flex align-items-center gap-2">
+    <div class="ec-connection">
+      <ec-icon name="wifi" size="14" color="currentColor"></ec-icon>
+      <span>En línea</span>
+    </div>
+
+    <button
+      type="button"
+      class="ec-notification-button"
+      aria-label="Notificaciones ({{ notifications }} sin leer)"
+    >
+      <ec-icon name="bell" size="18" color="currentColor"></ec-icon>
+      <span class="ec-badge-count">{{ notifications }}</span>
+    </button>
+
+    <div class="ec-user-profile d-none d-lg-block">
+      <div class="ec-user-avatar">{{ userInitials }}</div>
+      <div class="ec-user-meta">
+        <div class="ec-user-name">{{ userName }}</div>
+        <div class="ec-user-role">{{ userRole }}</div>
+      </div>
+    </div>
+  </div>
+</header>

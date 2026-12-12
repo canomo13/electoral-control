@@ -1,0 +1,38 @@
+<main class="flex-1 d-flex flex-column min-w-0">
+  <app-dashboard-header
+    [title]="'Dashboard de operaciones'"
+    [subtitle]="'Seguimiento en tiempo real · Actualizado a las ' + updatedAt + ' h · Datos provisionales internos'"
+    [isDemo]="isDemo"
+    [election]="activeProcess.election.name"
+    [municipality]="activeProcess.municipality.name"
+  >
+    <div class="ec-header-actions">
+      <a routerLink="#" class="ec-btn ec-btn--outline d-none d-sm-inline" (click.prevent)="true">
+        <ec-icon name="building-2" size="16"></ec-icon>
+        <span class="ec-font-label-lg">Ver todas las mesas</span>
+      </a>
+      <a routerLink="#" class="ec-btn ec-btn--primary d-none d-sm-inline" (click.prevent)="true">
+        <ec-icon name="alert-triangle" size="16"></ec-icon>
+        <span class="ec-font-label-lg">Gestionar incidencias</span>
+      </a>
+    </div>
+  </app-dashboard-header>
+
+  <!-- Indicadores principales -->
+  <app-kpi-grid [cards]="kpis"></app-kpi-grid>
+
+  <!-- Fila de gráficos: participación y escrutinio -->
+  <section class="row g-4 mt-4">
+    <app-participation-chart class="col-12 col-lg-7"></app-participation-chart>
+    <app-provisional-results class="col-12 col-lg-5"></app-provisional-results>
+  </section>
+
+  <!-- Mapa operativo + incidencias críticas -->
+  <section class="row g-4 mt-4">
+    <app-school-map class="col-12 col-lg-7"></app-school-map>
+    <app-critical-incidents class="col-12 col-lg-5"></app-critical-incidents>
+  </section>
+
+  <!-- Estado de colegios electorales -->
+  <app-schools-table [schools]="schools"></app-schools-table>
+</main>

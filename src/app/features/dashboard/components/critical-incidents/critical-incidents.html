@@ -1,0 +1,43 @@
+<article class="ec-card p-3 h-100 d-flex flex-column">
+  <header class="ec-section-header">
+    <div class="d-flex align-items-center gap-2">
+      <ec-icon name="alert-octagon" size="18" class="text-danger"></ec-icon>
+      <h2 class="ec-font-headline-sm mb-0">Incidencias críticas</h2>
+    </div>
+    <a routerLink="#" class="ec-font-label-md text-primary" (click.prevent)="true">Ver todas (6)</a>
+  </header>
+  <div class="flex-grow-1 overflow-hidden">
+    <div class="d-flex flex-column gap-3">
+      @for (incident of incidents; track incident.id) {
+        <a
+          routerLink="#"
+          class="p-3 rounded border border-outline bg-background hover:border-danger transition-colors d-block text-decoration-none"
+          (click.prevent)="true"
+        >
+          <div class="d-flex justify-content-between gap-2 mb-1">
+            <app-status-badge
+              [variant]="badgeFor(incident.priority).variant === 'danger' ? 'danger' : badgeFor(incident.priority).variant"
+              [label]="badgeFor(incident.priority).label + ' · ' + incident.code"
+            ></app-status-badge>
+            <span class="ec-font-body-sm text-text-secondary tabular-nums shrink-0">{{ incident.timeAgo }}</span>
+          </div>
+          <p class="ec-font-label-lg text-text-primary mb-1">{{ incident.type }}</p>
+          <p class="ec-font-body-sm text-text-secondary mb-0">
+            {{ incident.school }} · Mesa {{ incident.mesa }} · Resp. {{ incident.responsible }}
+          </p>
+        </a>
+      }
+    </div>
+  </div>
+  <div class="pt-3 border-top border-outline">
+    <h3 class="ec-font-label-md text-text-secondary mb-2">Actividad reciente</h3>
+    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+      @for (item of dashboardData.getActivity(); track item.time) {
+        <li class="d-flex justify-content-between gap-2">
+          <span class="ec-font-body-sm text-text-primary">{{ item.action }}</span>
+          <span class="ec-font-body-sm text-text-secondary tabular-nums shrink-0">{{ item.time }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</article>

@@ -1,0 +1,62 @@
+<section class="ec-card mt-4">
+  <header class="ec-section-header">
+    <div>
+      <h2 class="ec-font-headline-sm mb-1">Estado de colegios electorales</h2>
+      <p class="ec-font-body-sm text-text-secondary mb-0">
+        Resumen operativo de los centros con mayor volumen de mesas
+      </p>
+    </div>
+    <a routerLink="#" class="ec-font-label-md text-primary" (click.prevent)="true">Abrir listado completo</a>
+  </header>
+  <div class="ec-table-wrapper p-3">
+    <table class="ec-table">
+      <thead>
+        <tr>
+          <th scope="col">Colegio</th>
+          <th scope="col">Distrito</th>
+          <th scope="col">Mesas</th>
+          <th scope="col">Participación 2º</th>
+          <th scope="col">Escrutinio</th>
+          <th scope="col">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (school of schools(); track school.name) {
+          <tr>
+            <td class="ec-font-label-lg">{{ school.name }}</td>
+            <td class="text-text-secondary">{{ school.district }}</td>
+            <td class="tabular-nums">{{ school.tables }}</td>
+            <td class="tabular-nums">{{ school.participation }}</td>
+            <td class="tabular-nums">{{ school.scrutiny }}</td>
+            <td>
+              <span class="ec-badge"
+                [class.ec-badge--success]="school.operationalStatus === 'operativo'"
+                [class.ec-badge--danger]="school.operationalStatus === 'incidencia'"
+                [class.ec-badge--info]="school.operationalStatus === 'escrutando'"
+              >
+                <ec-icon
+                  size="14"
+                  [name]="
+                    school.operationalStatus === 'operativo'
+                      ? 'check-circle-2'
+                      : school.operationalStatus === 'incidencia'
+                      ? 'alert-octagon'
+                      : 'loader'
+                  "
+                ></ec-icon>
+                {{ labelForSchoolStatus(school.operationalStatus) }}
+              </span>
+            </td>
+          </tr>
+        }
+        @if (schools().length === 0) {
+          <tr>
+            <td colspan="6" class="text-center text-text-secondary py-4">
+              Sin datos disponibles ({{ dashboardData.getDemoLabel() }}).
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

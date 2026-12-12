@@ -1,0 +1,19 @@
+<nav class="ec-mobile-nav">
+  @for (item of items; track item.label) {
+    <a
+      *ngIf="item.route !== '#'; else disabledTpl"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [class.ec-mobile-item]="true"
+    >
+      <ec-icon [name]="item.icon" size="20" class="ec-mobile-icon" color="currentColor"></ec-icon>
+      <span class="ec-mobile-label">{{ item.label }}</span>
+    </a>
+    <ng-template #disabledTpl>
+      <button type="button" class="ec-mobile-item ec-mobile-item--disabled" disabled title="Módulo en desarrollo — próximamente">
+        <ec-icon [name]="item.icon" size="20" class="ec-mobile-icon" color="currentColor"></ec-icon>
+        <span class="ec-mobile-label">{{ item.label }}</span>
+      </button>
+    </ng-template>
+  }
+</nav>

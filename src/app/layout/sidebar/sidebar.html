@@ -1,0 +1,56 @@
+<aside class="ec-sidebar" [class.ec-sidebar--open]="opened">
+  <div class="ec-sidebar-brand">
+    <div class="ec-sidebar-brand-mark">
+      <ec-icon name="building-2" size="18" color="#FFFFFF"></ec-icon>
+    </div>
+    <div>
+      <div class="ec-sidebar-brand-name">Electoral Control</div>
+      <div class="ec-sidebar-brand-sub">Operaciones</div>
+    </div>
+  </div>
+
+  <nav aria-label="Navegación principal" class="ec-sidebar-nav">
+    @for (group of groups; track group.title) {
+      <div class="ec-sidebar-group-label">{{ group.title }}</div>
+      @for (item of group.items; track item.label) {
+        <a
+          *ngIf="item.route; else disabledTpl"
+          [routerLink]="item.route"
+          routerLinkActive="ec-sidebar-item--active"
+          class="ec-sidebar-item ec-sidebar-item--pointer"
+          [attr.aria-current]="isRouterLinkActive(item.route) ? 'page' : null"
+        >
+          <ec-icon [name]="item.icon" size="16" color="#FFFFFF"></ec-icon>
+          <span class="ec-sidebar-item__label">{{ item.label }}</span>
+          @if (item.badge) {
+            <span class="ec-sidebar-item__badge ec-badge ec-badge--danger">{{ item.badge }}</span>
+          }
+        </a>
+        <ng-template #disabledTpl>
+          <button
+            type="button"
+            class="ec-sidebar-item ec-sidebar-item--disabled"
+            disabled
+            title="Módulo en desarrollo — próximamente"
+          >
+            <ec-icon [name]="item.icon" size="16" color="#94A3B8"></ec-icon>
+            <span class="ec-sidebar-item__label">{{ item.label }}</span>
+            @if (item.badge) {
+              <span class="ec-sidebar-item__badge ec-badge ec-badge--danger">{{ item.badge }}</span>
+            }
+          </button>
+        </ng-template>
+      }
+    }
+  </nav>
+
+  <div class="ec-sidebar-footer">
+    <span class="ec-sidebar-footer__status">Jornada activa</span>
+    <button type="button" class="ec-sidebar-footer__logout" (click)="onLogout()">
+      <ec-icon name="log-out" size="14" color="#FFFFFF"></ec-icon>
+      <span>Salir</span>
+    </button>
+  </div>
+</aside>
+
+<div *ngIf="opened" class="ec-sidebar-overlay" (click)="close.emit()"></div>

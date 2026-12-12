@@ -1,0 +1,38 @@
+<article class="ec-card p-3 h-100 d-flex flex-column">
+  <header class="ec-section-header">
+    <div>
+      <h2 class="ec-font-headline-sm mb-1">Escrutinio provisional</h2>
+      <p class="ec-font-body-sm text-text-secondary mb-0">
+        Con {{ escrutinio.countedTables }} de {{ escrutinio.totalTables }} mesas escrutadas
+        ({{ escrutinio.percentage }}%)
+      </p>
+    </div>
+    <app-status-badge variant="info" label="Provisional" class="ms-auto"></app-status-badge>
+  </header>
+  <div class="flex-grow-1 overflow-hidden">
+    <div class="d-flex flex-column gap-3">
+      @for (result of escrutinio.results; track result.label) {
+        <div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="ec-font-label-md">{{ result.label }}</span>
+            <span class="ec-font-label-md text-text-primary tabular-nums"
+              >{{ result.percentage }}% · {{ result.votes | number }} votos</span
+            >
+          </div>
+          <div class="w-full h-2.5 rounded overflow-hidden bg-secondary-surface">
+            <div
+              class="h-full rounded"
+              [style.background-color]="result.color"
+              [style.width.%]="result.percentage"
+            ></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  <footer class="pt-3 border-top border-outline d-flex justify-between text-text-secondary">
+    <span class="ec-font-body-sm tabular-nums">Total votos computados: {{ escrutinio.totalVotes | number }}</span>
+    <span class="ec-font-label-md text-primary">{{ escrutinio.validatedActas }} actas validadas</span>
+  </footer>
+  <p class="ec-font-body-sm text-text-secondary mt-2">{{ demoNote }} — resultados internos provisionales, no oficiales</p>
+</article>

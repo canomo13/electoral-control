@@ -1,0 +1,766 @@
+// Electoral Control — Estilos globales y tokens de diseño
+// Traslado del sistema de diseño Google Stitch a SCSS + Bootstrap 5.
+// Paleta: Midnight Navy #0B1220, Navy #142238, Primary Blue #2563EB, etc.
+
+@import "bootstrap/scss/bootstrap";
+
+$ec-midnight-navy: #0B1220;
+$ec-navy: #142238;
+$ec-primary-blue: #2563EB;
+$ec-electric-blue: #3B82F6;
+$ec-turquoise: #14B8A6;
+$ec-cyan: #38BDF8;
+$ec-background: #F4F7FB;
+$ec-surface: #FFFFFF;
+$ec-secondary-surface: #EAF0F7;
+$ec-text: #172033;
+$ec-text-secondary: #64748B;
+$ec-text-muted: #94A3B8;
+$ec-outline: #E2E8F0;
+$ec-outline-variant: #CBD5E1;
+$ec-danger: #DC2626;
+$ec-success: #16A34A;
+$ec-warning: #D97706;
+$ec-info: #0EA5E9;
+
+$ec-sidebar-width: 250px;
+$ec-header-height: 68px;
+$ec-radius-sm: 6px;
+$ec-radius: 8px;
+$ec-radius-md: 10px;
+$ec-radius-lg: 12px;
+$ec-transition: 120ms ease-out;
+
+$ec-sidebar-muted: #94A3B8;
+$ec-sidebar-active: #142238;
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: $ec-background;
+  color: $ec-text;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+// ---------- Utilidades de diseño ----------
+.ec-font-kpi {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+}
+
+.ec-font-headline-lg {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.02em;
+}
+
+.ec-font-headline-md {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.ec-font-headline-sm {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+
+.ec-font-body-md {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.ec-font-body-sm {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.ec-font-label-lg {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.ec-font-label-md {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.01em;
+}
+
+.ec-font-label-sm {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+}
+
+.ec-text-secondary {
+  color: $ec-text-secondary !important;
+}
+
+.ec-text-muted {
+  color: $ec-text-muted !important;
+}
+
+.ec-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- Tarjetas ----------
+.ec-card {
+  background: $ec-surface;
+  border: 1px solid $ec-outline;
+  border-radius: $ec-radius-md;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+// ---------- Badges de estado ----------
+.ec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ec-badge--success {
+  background: #DCFCE7;
+  color: #166534;
+}
+.ec-badge--danger {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+.ec-badge--warning {
+  background: #FEF3C7;
+  color: #92400E;
+}
+.ec-badge--info {
+  background: #E0F2FE;
+  color: #075985;
+}
+.ec-badge--slate {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+// ---------- Icono de acción de tarjeta KPI ----------
+.ec-kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: $ec-radius;
+}
+
+// ---------- Sidebar ----------
+.ec-sidebar {
+  width: $ec-sidebar-width;
+  height: 100dvh;
+  min-height: 1024px;
+  flex-shrink: 0;
+  background: $ec-midnight-navy;
+  color: #FFFFFF;
+  border-right: 1px solid $ec-navy;
+}
+
+.ec-sidebar-brand {
+  height: $ec-header-height;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid $ec-navy;
+}
+
+.ec-sidebar-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: $ec-radius-md;
+  background: $ec-primary-blue;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ec-sidebar-brand-name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.ec-sidebar-brand-sub {
+  font-size: 12px;
+  line-height: 1.3;
+  color: $ec-sidebar-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.ec-sidebar-nav {
+  flex: 1;
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ec-sidebar-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: $ec-sidebar-muted;
+  padding: 0.5rem 1rem 0.25rem;
+  text-transform: uppercase;
+}
+
+.ec-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  color: $ec-sidebar-muted;
+  border-radius: $ec-radius;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color $ec-transition, color $ec-transition;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.ec-sidebar-item:not(.ec-sidebar-item--disabled):hover {
+  background: $ec-sidebar-active;
+  color: #FFFFFF;
+}
+
+.ec-sidebar-item--active {
+  background: $ec-sidebar-active;
+  color: #FFFFFF;
+  border-left-color: $ec-primary-blue;
+}
+
+.ec-sidebar-item--disabled {
+  color: rgba(148, 163, 184, 0.35);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ec-sidebar-item__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.ec-sidebar-item__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.ec-sidebar-item__badge {
+  margin-left: auto;
+}
+
+.ec-sidebar-footer {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid $ec-navy;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ec-sidebar-footer__status {
+  font-size: 12px;
+  color: $ec-sidebar-muted;
+}
+
+.ec-sidebar-footer__logout {
+  font-size: 12px;
+  font-weight: 500;
+  color: $ec-sidebar-muted;
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: $ec-radius-sm;
+  transition: background-color $ec-transition, color $ec-transition;
+}
+
+.ec-sidebar-footer__logout:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+}
+
+// ---------- Header ----------
+.ec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: $ec-header-height;
+  padding: 0 24px;
+  background: #FFFFFF;
+  color: $ec-text;
+  border-bottom: 1px solid $ec-outline;
+  flex-shrink: 0;
+}
+
+.ec-header-brand {
+  font-size: 18px;
+  font-weight: 600;
+  color: $ec-text;
+  white-space: nowrap;
+}
+
+.ec-header-select {
+  border: 1px solid $ec-outline-variant;
+  border-radius: $ec-radius-sm;
+  background: #FFFFFF;
+  color: $ec-text;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  min-width: 150px;
+}
+
+.ec-header-search {
+  position: relative;
+  display: inline-block;
+}
+
+.ec-header-search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: $ec-text-muted;
+  pointer-events: none;
+}
+
+.ec-header-search input {
+  width: 220px;
+  border: 1px solid $ec-outline-variant;
+  border-radius: $ec-radius-sm;
+  background: $ec-background;
+  color: $ec-text;
+  font-size: 12px;
+  padding: 4px 10px 4px 32px;
+}
+
+.ec-header-search input::placeholder {
+  color: $ec-text-muted;
+}
+
+.ec-header-search input:focus {
+  border-color: $ec-primary-blue;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  outline: none;
+}
+
+.ec-connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #DCFCE7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ec-connection--offline {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.ec-notification-button {
+  width: 36px;
+  height: 36px;
+  border-radius: $ec-radius-sm;
+  border: 1px solid $ec-outline-variant;
+  background: #FFFFFF;
+  color: $ec-text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  transition: background-color $ec-transition, color $ec-transition;
+}
+
+.ec-notification-button:hover {
+  background: $ec-secondary-surface;
+  color: $ec-text;
+}
+
+.ec-badge-count {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: $ec-danger;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.ec-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid $ec-outline-variant;
+}
+
+.ec-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: $ec-navy;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.ec-user-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.ec-user-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: $ec-text;
+  line-height: 1.2;
+}
+
+.ec-user-role {
+  font-size: 11px;
+  color: $ec-text-secondary;
+  line-height: 1.2;
+}
+
+.ec-menu-button {
+  width: 36px;
+  height: 36px;
+  border-radius: $ec-radius-sm;
+  border: 1px solid $ec-outline-variant;
+  background: #FFFFFF;
+  color: $ec-text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color $ec-transition, color $ec-transition;
+}
+
+.ec-menu-button:hover {
+  background: $ec-secondary-surface;
+  color: $ec-text;
+}
+
+// ---------- Breadcrumbs ----------
+.ec-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: $ec-text-secondary;
+}
+
+.ec-breadcrumbs__item {
+  white-space: nowrap;
+}
+
+.ec-breadcrumbs__item--current {
+  color: $ec-text;
+  font-weight: 500;
+}
+
+.ec-breadcrumbs__separator {
+  color: $ec-text-muted;
+}
+
+// ---------- Sección ----------
+.ec-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.ec-section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: $ec-text;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.ec-section-subtitle {
+  font-size: 12px;
+  color: $ec-text-secondary;
+  margin: 0.25rem 0 0;
+}
+
+.ec-section-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+// ---------- Botones ----------
+.ec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: $ec-radius-sm;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $ec-transition;
+}
+
+.ec-btn--primary {
+  background: $ec-primary-blue;
+  color: #FFFFFF;
+  border-color: $ec-primary-blue;
+}
+
+.ec-btn--primary:hover {
+  background: #1D4ED8;
+}
+
+.ec-btn--outline {
+  background: #FFFFFF;
+  color: $ec-text;
+  border-color: $ec-outline-variant;
+}
+
+.ec-btn--outline:hover {
+  background: $ec-secondary-surface;
+}
+
+.ec-btn--icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ec-btn--danger {
+  background: $ec-danger;
+  color: #FFFFFF;
+  border-color: $ec-danger;
+}
+
+.ec-btn--danger:hover {
+  background: #B91C1C;
+}
+
+.ec-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+// ---------- Tabla ----------
+.ec-table-wrapper {
+  overflow-x: auto;
+}
+
+.ec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ec-table th {
+  background: $ec-secondary-surface;
+  color: $ec-text-secondary;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid $ec-outline;
+  white-space: nowrap;
+}
+
+.ec-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid $ec-outline;
+  font-size: 14px;
+  color: $ec-text;
+  vertical-align: middle;
+}
+
+.ec-table tbody tr {
+  transition: background-color $ec-transition;
+}
+
+.ec-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+// ---------- Estados vacíos ----------
+.ec-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: $ec-text-secondary;
+  text-align: center;
+}
+
+.ec-empty-state__icon {
+  width: 48px;
+  height: 48px;
+  color: $ec-text-muted;
+  margin-bottom: 1rem;
+}
+
+// ---------- Mapa ----------
+.ec-map-placeholder {
+  background: $ec-secondary-surface;
+  border: 1px solid $ec-outline;
+  border-radius: $ec-radius-md;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $ec-text-secondary;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.ec-map {
+  width: 100%;
+  height: 320px;
+  border-radius: $ec-radius-md;
+  overflow: hidden;
+}
+
+// ---------- Scrollbar suave ----------
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+// ---------- Utilidades de borde y fondo ----------
+.border-outline {
+  border-color: #{$ec-outline} !important;
+}
+.bg-secondary-surface {
+  background-color: #{$ec-secondary-surface} !important;
+}
+.text-text-secondary {
+  color: #{$ec-text-secondary} !important;
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1023px) {
+  .ec-sidebar {
+    position: fixed;
+    top: 0;
+    height: 100dvh;
+    min-height: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1200;
+    transform: translateX(-100%);
+    transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  }
+  .ec-sidebar--open {
+    transform: translateX(0);
+  }
+  .ec-sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1150;
+    background: rgba(11, 18, 32, 0.4);
+  }
+  .ec-sidebar-overlay--open {
+    display: block;
+  }
+  .ec-hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ec-hide-desktop {
+    display: none !important;
+  }
+  .ec-main-with-sidebar {
+    margin-left: $ec-sidebar-width;
+  }
+}
